@@ -1,0 +1,39 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /v1
+
+app:
+  jwt:
+    issuer: "products-api"
+    # TEST ONLY: mínimo 32 chars
+    secret: "CHANGE_ME_SUPER_SECRET_KEY_32_CHARS_MIN"
+    ttl-seconds: 28800
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:productsdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    defer-datasource-initialization: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  sql:
+    init:
+      mode: always
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
